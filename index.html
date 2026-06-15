@@ -8,7 +8,7 @@
     <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
     
     <script src="./china.js"></script>
-    <script src="./charter.js"></script>
+    <script src="./intro.js"></script>
 
     <style>
         /* --- 全局 CSS 设置 --- */
@@ -137,7 +137,7 @@
         .school-desc { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
         /* --- 折叠面板 (Accordion) 样式 --- */
-        .charter-section { padding: 40px 0; text-align: center; }
+        .intro-section { padding: 40px 0; text-align: center; }
         .section-title { font-size: 2rem; margin-bottom: 40px; display: inline-block; border-bottom: 3px solid var(--accent-color); padding-bottom: 10px; }
 
         .accordion-container { max-width: 1100px; margin: 0 auto; text-align: left; }
@@ -229,9 +229,9 @@
 
         </div>
 
-        <section class="charter-section">
-            <h2 class="section-title">“AI准备就绪学校”组织章程</h2>
-            <div class="accordion-container" id="charterContainer">
+        <section class="intro-section">
+            <h2 class="section-title">“AI准备就绪学校”建设工程 项目简介</h2>
+            <div class="accordion-container" id="introContainer">
             </div>
         </section>
     </div>
@@ -357,17 +357,17 @@
             }
         });
 
-        // 7. 动态读取并渲染 charter.js 中的章程数据
-        function initCharterAccordion() {
-            const container = document.getElementById('charterContainer');
-            // 检查容器是否存在，以及 charterData 是否成功从 charter.js 加载
-            if (!container || typeof charterData === 'undefined') {
-                console.error("无法渲染章程：未找到容器或未成功加载 charter.js");
+        // 7. 动态读取并渲染 intro.js 中的项目简介数据
+        function initIntroAccordion() {
+            const container = document.getElementById('introContainer');
+            // 检查容器是否存在，以及 introData 是否成功从 intro.js 加载
+            if (!container || typeof introData === 'undefined') {
+                console.error("无法渲染项目简介：未找到容器或未成功加载 intro.js");
                 return;
             }
 
             let htmlContent = '';
-            charterData.forEach(item => {
+            introData.forEach(item => {
                 htmlContent += `
                     <div class="accordion-item">
                         <button class="accordion-header">${item.title}</button>
@@ -390,7 +390,7 @@
         }
 
         // 页面加载完成后执行渲染
-        initCharterAccordion();
+        initIntroAccordion();
         
     </script>
 </body>
