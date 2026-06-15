@@ -133,8 +133,7 @@
         body[data-theme="light"] .school-item:hover { background: rgba(0, 86, 179, 0.05); }
 
         .school-serial { font-size: 0.85rem; color: var(--accent-color); font-weight: bold; margin-bottom: 5px; }
-        .school-name { font-size: 1.1rem; font-weight: bold; color: var(--text-primary); margin-bottom: 8px; }
-        .school-desc { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .school-name { font-size: 1.1rem; font-weight: bold; color: var(--text-primary); }
 
         /* --- 折叠面板 (Accordion) 样式 --- */
         .intro-section { padding: 40px 0; text-align: center; }
@@ -243,19 +242,19 @@
     <script>
         // 1. 学校数据处理
         const schoolData = [
-            [116.30, 39.95, "北京·清华大学附属中学", "特色：建立了全国领先的中学AI超算中心，与顶尖高校联合开发无人驾驶课程。"],
-            [121.48, 31.22, "上海·上海中学", "特色：将AI全面融入STEM教育体系，学生团队多次在国际AI创新大赛获奖。"],
-            [113.93, 22.54, "深圳·深圳中学", "特色：与腾讯、华为等科技巨头深度合作，开设企业级实训项目。"],
-            [104.06, 30.67, "成都·成都七中", "特色：利用AI技术实现远程教育资源普惠，辐射西部地区薄弱学校。"],
-            [108.93, 34.27, "西安·西北工业大学附属中学", "特色：依托高校国防科技背景，在航空航天AI应用领域有深厚积累。"],
-            [120.15, 30.28, "杭州·杭州第二中学", "特色：位于数字经济之城，重点培养学生在自然语言处理和计算机视觉方面的能力。"],
-            [114.30, 30.59, "武汉·华中师范大学第一附属中学", "特色：构建了全场景AI智慧校园，利用教育大模型进行精准学情分析。"],
-            [118.79, 32.06, "南京·南京外国语学校", "特色：AI跨语言翻译与国际交流项目，培养具有全球视野的AI复合型人才。"]
+            [116.30, 39.95, "北京·清华大学附属中学"],
+            [121.48, 31.22, "上海·上海中学"],
+            [113.93, 22.54, "深圳·深圳中学"],
+            [104.06, 30.67, "成都·成都七中"],
+            [108.93, 34.27, "西安·西北工业大学附属中学"],
+            [120.15, 30.28, "杭州·杭州第二中学"],
+            [114.30, 30.59, "武汉·华中师范大学第一附属中学"],
+            [118.79, 32.06, "南京·南京外国语学校"]
         ];
 
         const formattedData = schoolData.map((item, index) => {
             return {
-                name: item[2], value: [item[0], item[1]], Highlight: item[3],
+                name: item[2], value: [item[0], item[1]],
                 serial: 'No.' + String(index + 1).padStart(3, '0')
             }
         });
@@ -287,9 +286,9 @@
                     trigger: 'item', borderWidth: 1,
                     formatter: function (params) {
                         if (params.seriesType === 'effectScatter') {
-                            return `<div style="font-weight:bold; font-size:16px; margin-bottom:5px;">
+                            return `<div style="font-weight:bold; font-size:16px;">
                                         <span style="color:${isLightTheme ? '#0056b3' : '#00f2ff'}">${params.data.serial}</span> ${params.data.name}
-                                    </div><div style="font-size:13px; max-width: 250px; white-space: normal;">${params.data.Highlight}</div>`;
+                                    </div>`;
                         }
                         return params.name;
                     }
@@ -311,7 +310,7 @@
         formattedData.forEach((item, index) => {
             const el = document.createElement('div');
             el.className = 'school-item';
-            el.innerHTML = `<div class="school-serial">${item.serial}</div><div class="school-name">${item.name}</div><div class="school-desc">${item.Highlight}</div>`;
+            el.innerHTML = `<div class="school-serial">${item.serial}</div><div class="school-name">${item.name}</div>`;
             el.addEventListener('click', () => {
                 myChart.dispatchAction({ type: 'showTip', seriesIndex: 0, dataIndex: index });
             });
